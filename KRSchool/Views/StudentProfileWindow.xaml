@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="KRSCHOOL.StudentProfileWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF" Title="Профіль учня" Height="600" Width="800" Background="Transparent" Foreground="{DynamicResource AppTextBrush}" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True">
+  <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15" Margin="15">
+    <Border.Effect>
+      <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.3" ShadowDepth="5" />
+    </Border.Effect>
+    <Grid Margin="20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+        <TextBlock Text="Оберіть учня:" VerticalAlignment="Center" FontSize="16" Margin="0,0,10,0" />
+        <ComboBox x:Name="CmbStudent" Width="200" Height="35" SelectionChanged="CmbStudent_SelectionChanged" />
+        <StackPanel x:Name="BadgePanel" Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Center">
+          <!-- Badges will be added here -->
+        </StackPanel>
+      </StackPanel>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <!-- Average Grades Bar Chart -->
+        <Border Grid.Column="0" Margin="0,0,10,0" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="8" Padding="15">
+          <StackPanel>
+            <TextBlock Text="Середній бал по предметах" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <lvc:CartesianChart x:Name="ChartAvgGrades" Height="300" TooltipPosition="Top" />
+          </StackPanel>
+        </Border>
+        <!-- Performance Trend Line Chart -->
+        <Border Grid.Column="1" Margin="10,0,0,0" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="8" Padding="15">
+          <StackPanel>
+            <TextBlock Text="Динаміка успішності" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <lvc:CartesianChart x:Name="ChartTrend" Height="300" TooltipPosition="Top" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

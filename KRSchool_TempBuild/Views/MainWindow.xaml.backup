@@ -1,0 +1,1130 @@
+<Window x:Class="KRSCHOOL.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+        Title="Головна (KRSchool)" Height="750" Width="1250"
+        Background="{DynamicResource AppBackgroundBrush}" Foreground="{DynamicResource AppTextBrush}"
+        WindowStartupLocation="CenterScreen"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+    <Window.Resources>
+        <!-- Premium Emerald & Slate Color Palette -->
+        <!-- Theme-aware resources come from App.xaml themes -->
+        
+        <!-- Local ComboBox style removed to use global one from App.xaml -->
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource AppSurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource AppTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AppBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        
+        <Style TargetType="Button" x:Key="SidebarButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource AppMutedTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="20,0,0,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="12,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border" Background="{TemplateBinding Background}" CornerRadius="12" Margin="10,0">
+                            <Grid>
+                                <Rectangle x:Name="Indicator" HorizontalAlignment="Left" Width="6" Height="24" Fill="{DynamicResource AppAccentBrush}" RadiusX="3" RadiusY="3" Visibility="Hidden" Margin="-10,0,0,0"/>
+                                <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource AppSurfaceLightBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource AppTextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="{DynamicResource AppSurfaceLightBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource AppAccentBrush}"/>
+                                <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GlassCard" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource AppSurfaceBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AppBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.2" ShadowDepth="5"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="HeaderLabel">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Margin" Value="0,0,0,25"/>
+        </Style>
+
+        <!-- Modern DataGrid Styles -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="RowBackground" Value="Transparent"/>
+            <Setter Property="AlternatingRowBackground" Value="#0AFFFFFF"/>
+            <Setter Property="Foreground" Value="{StaticResource AppTextBrush}"/>
+            <Setter Property="GridLinesVisibility" Value="None"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="True"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="RowHeight" Value="50"/>
+        </Style>
+        
+        <Style TargetType="DataGridRow">
+            <Setter Property="Margin" Value="0,2"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AppPrimaryBrush}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1A6366F1"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource AppMutedTextBrush}"/>
+            <Setter Property="Padding" Value="20,15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AppBorderBrush}"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Background="{DynamicResource AppBackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <!-- Global Search Overlay (Ctrl+K) -->
+        <Grid x:Name="GlobalSearchOverlay" Panel.ZIndex="1000" Visibility="Collapsed" Grid.ColumnSpan="2">
+            <Border Background="#AA000000" MouseDown="SpotlightOverlay_MouseDown"/>
+            <Border VerticalAlignment="Top" HorizontalAlignment="Center" Width="600" Margin="0,100,0,0" Background="{StaticResource AppSurfaceBrush}" CornerRadius="15" BorderBrush="{StaticResource AppPrimaryBrush}" BorderThickness="2">
+                <Grid Margin="15">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔍" FontSize="20" VerticalAlignment="Center" Margin="10,0"/>
+                        <TextBox x:Name="TxtGlobalSearch" Width="500" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource AppTextBrush}" FontSize="18" Padding="5" Tag="Шукайте що завгодно... (учнів, класи, команди)" TextChanged="TxtGlobalSearch_TextChanged"/>
+                    </StackPanel>
+                    <ListBox Grid.Row="1" x:Name="LstGlobalSearchResults" Background="Transparent" BorderThickness="0" Margin="0,10,0,0" MaxHeight="400" SelectionChanged="LstGlobalSearchResults_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="{Binding Title}" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Category}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="12"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+        <!-- FLOATING SIDEBAR (V3) -->
+        <Border Grid.Column="0" Margin="20,20,0,20" CornerRadius="20" Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" Padding="0,20,0,10">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="20" Opacity="0.2" ShadowDepth="5"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Logo -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,20,20">
+                    <Border Width="40" Height="40" Background="{StaticResource AppPrimaryBrush}" CornerRadius="12" Margin="0,0,10,0">
+                        <TextBlock Text="KR" Foreground="White" FontSize="18" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="KRSCHOOL" Foreground="{DynamicResource AppTextBrush}" FontSize="20" FontWeight="Black" VerticalAlignment="Center"/>
+                </StackPanel>
+                
+                <!-- Menu Items -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <!-- Main buttons with Segoe MDL2 Icons -->
+                        <TextBlock x:Name="HeaderManagement" Text="ОСНОВНЕ" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="20,10,20,5"/>
+                        <Button x:Name="BtnDashboard" Content="🏠 Головна" Style="{StaticResource SidebarButton}" Click="BtnDashboard_Click" />
+                        <Button x:Name="BtnAnalytics" Content="📊 Аналітика" Style="{StaticResource SidebarButton}" Click="BtnAnalytics_Click" />
+                        <Button x:Name="BtnGrades" Content="📈 Успішність" Style="{StaticResource SidebarButton}" Click="BtnGrades_Click" />
+                        <Button x:Name="BtnSchedule" Content="📅 Розклад" Style="{StaticResource SidebarButton}" Click="BtnSchedule_Click" />
+                        <Button x:Name="BtnHomework" Content="📝 Завдання" Style="{StaticResource SidebarButton}" Click="BtnHomework_Click" />
+                        <Button x:Name="BtnJournal" Content="📚 Журнал" Style="{StaticResource SidebarButton}" Click="BtnJournal_Click" />
+                        <Button x:Name="BtnAttendance" Content="✅ Відвідування" Style="{StaticResource SidebarButton}" Click="BtnAttendance_Click" />
+                        <Button x:Name="BtnChat" Content="💬 Чат" Style="{StaticResource SidebarButton}" Click="BtnChat_Click" />
+                        <Button x:Name="BtnTests" Content="📋 Тести" Style="{StaticResource SidebarButton}" Click="BtnTests_Click" />
+                        <Button x:Name="BtnEvents" Content="🎉 Події" Style="{StaticResource SidebarButton}" Click="BtnEvents_Click" />
+                        <Button x:Name="BtnClubs" Content="🎨 Гуртки" Style="{StaticResource SidebarButton}" Click="BtnClubs_Click" />
+                        <Button x:Name="BtnAchievements" Content="🏆 Досягнення" Style="{StaticResource SidebarButton}" Click="BtnAchievements_Click" />
+                        
+                        <TextBlock x:Name="HeaderResources" Text="УПРАВЛІННЯ" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="20,15,20,5"/>
+                        <Button x:Name="BtnStudents" Content="🧑‍🎓 Учні" Style="{StaticResource SidebarButton}" Click="BtnStudents_Click" />
+                        <Button x:Name="BtnParents" Content="👨‍👩‍👧 Батьки" Style="{StaticResource SidebarButton}" Click="BtnParents_Click" />
+                        <Button x:Name="BtnTeachers" Content="👨‍🏫 Вчителі" Style="{StaticResource SidebarButton}" Click="BtnTeachers_Click" />
+                        <Button x:Name="BtnClasses" Content="🏫 Класи" Style="{StaticResource SidebarButton}" Click="BtnClasses_Click" />
+                        <Button x:Name="BtnSubjects" Content="📖 Предмети" Style="{StaticResource SidebarButton}" Click="BtnSubjects_Click" />
+                        <Button x:Name="BtnLibrary" Content="📕 Бібліотека" Style="{StaticResource SidebarButton}" Click="BtnLibrary_Click" />
+                        <Button x:Name="BtnEquipment" Content="📦 Інвентар" Style="{StaticResource SidebarButton}" Click="BtnEquipment_Click" />
+                        <Button x:Name="BtnCanteen" Content="🍔 Їдальня" Style="{StaticResource SidebarButton}" Click="BtnCanteen_Click" />
+                        <Button x:Name="BtnMedical" Content="💊 Медпункт" Style="{StaticResource SidebarButton}" Click="BtnMedical_Click" />
+                        <Button x:Name="BtnSchoolEditor" Content="🚪 Кабінети" Style="{StaticResource SidebarButton}" Click="BtnSchoolEditor_Click" />
+                        <Button x:Name="BtnMap" Content="🗺️ Мапа школи" Style="{StaticResource SidebarButton}" Click="BtnMap_Click" />
+                        
+                        <TextBlock x:Name="HeaderExtra" Text="СИСТЕМА" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="20,15,20,5"/>
+                        <Button x:Name="BtnUsersTab" Content="🛡️ Акаунти" Style="{StaticResource SidebarButton}" Click="BtnUsers_Click" />
+                        <Button x:Name="BtnAuditLogsTab" Content="📜 Лог аудиту" Style="{StaticResource SidebarButton}" Click="BtnAuditLogs_Click" />
+                        <Button x:Name="BtnAdminPanel" Content="⚙️ Адмін-панель" Style="{StaticResource SidebarButton}" Click="BtnAdmin_Click" Foreground="{StaticResource AppPrimaryBrush}" />
+                        <Button x:Name="BtnAI" Content="🤖 AI Асистент" Style="{StaticResource SidebarButton}" Click="BtnAI_Click" Foreground="{StaticResource AppPrimaryBrush}" />
+                    </StackPanel>
+                </ScrollViewer>
+                
+                <!-- Bottom Settings/User Panel -->
+                <StackPanel Grid.Row="2" Margin="15,10,15,0">
+                    <Separator Background="{DynamicResource AppBorderBrush}" Margin="0,0,0,10"/>
+                    <Grid Margin="0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" CornerRadius="18" Background="#1A10B981">
+                            <TextBlock Text="👤" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                            <TextBlock x:Name="TxtSidebarRole" Text="KRSchool Admin" Foreground="{DynamicResource AppTextBrush}" FontSize="13" FontWeight="Bold"/>
+                            <TextBlock Text="Налаштування" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11"/>
+                        </StackPanel>
+                    </Grid>
+                    <UniformGrid Columns="4" Margin="0,10,0,0">
+                        <Button Content="⚙️" FontFamily="Segoe UI Emoji" FontSize="16" Style="{StaticResource SidebarButton}" Padding="0" Margin="2" Click="BtnSettings_Click" ToolTip="Параметри"/>
+                        <Button Content="🎨" FontFamily="Segoe UI Emoji" FontSize="16" Style="{StaticResource SidebarButton}" Padding="0" Margin="2" Click="BtnThemeSettings_Click" ToolTip="Дизайн"/>
+                        <Button Content="🔒" FontFamily="Segoe UI Emoji" FontSize="16" Style="{StaticResource SidebarButton}" Padding="0" Margin="2" Click="BtnEncryptionSettings_Click" ToolTip="Шифрування"/>
+                        <Button Content="🚪" FontFamily="Segoe UI Emoji" FontSize="16" Style="{StaticResource SidebarButton}" Padding="0" Margin="2" Click="BtnLogout_Click" ToolTip="Вихід"/>
+                    </UniformGrid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+
+        <!-- Mobile Portal Simulation Overlay -->
+        <Grid x:Name="MobilePortalOverlay" Panel.ZIndex="2000" Visibility="Collapsed" Grid.ColumnSpan="2">
+            <Border Background="#CC000000" MouseDown="MobilePortalOverlay_MouseDown"/>
+            <Border Width="375" Height="700" Background="#111827" CornerRadius="40" BorderBrush="#374151" BorderThickness="8" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Width="60" Height="5" Background="#374151" CornerRadius="2" Margin="0,0,0,20"/>
+                    
+                    <StackPanel Grid.Row="1" Margin="0,0,0,20">
+                        <TextBlock Text="KRSchool Mobile" Foreground="{DynamicResource AppTextBrush}" FontSize="20" FontWeight="Bold"/>
+                        <TextBlock Text="Привіт, Дмитро!" Foreground="{StaticResource AppMutedTextBrush}" FontSize="14"/>
+                    </StackPanel>
+                    
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <Border Background="#1F2937" CornerRadius="15" Padding="15" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock Text="Сьогоднішні уроки" Foreground="{DynamicResource AppTextBrush}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <TextBlock Text="• Математика (08:30)" Foreground="#D1D5DB" FontSize="13"/>
+                                    <TextBlock Text="• Фізика (09:25)" Foreground="#D1D5DB" FontSize="13" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <Border Background="#1F2937" CornerRadius="15" Padding="15" Margin="0,0,0,15">
+                                <StackPanel>
+                                    <TextBlock Text="Останні оцінки" Foreground="{DynamicResource AppTextBrush}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+                                    <Grid>
+                                        <TextBlock Text="Історія" Foreground="#D1D5DB"/>
+                                        <TextBlock Text="11" Foreground="#10B981" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                    
+                    <Button Grid.Row="3" Content="Закрити" Style="{StaticResource ModernButton}" Click="BtnMobilePreview_Click" Margin="0,20,0,0"/>
+                </Grid>
+            </Border>
+        </Grid>
+        
+        <!-- Main Content -->
+        <Grid Grid.Column="1" Margin="10,20,20,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="TxtTitle" Text="Головна" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}"/>
+                    <TextBlock x:Name="TxtSubtitle" Text="Ласкаво просимо до системи" FontSize="14" Foreground="{DynamicResource AppMutedTextBrush}" Margin="0,5,0,0"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" x:Name="SearchPanel">
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+                        <TextBlock x:Name="TxtTimer" Text="⏳ 00:00" Foreground="{StaticResource AppPrimaryBrush}" FontWeight="Bold" FontSize="16"/>
+                        <TextBlock x:Name="TxtLessonTimer" Text="До дзвінка: 15 хв" FontSize="10" Foreground="{StaticResource AppMutedTextBrush}" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    
+                    <Button x:Name="BtnVoice" Content="🎤" Background="Transparent" Foreground="{StaticResource AppPrimaryBrush}" BorderThickness="0" FontSize="20" Margin="0,0,15,0" ToolTip="Голосовий асистент" Click="BtnVoice_Click" Cursor="Hand"/>
+                    
+                    <Button x:Name="BtnBackup" Content="💾 Бекап" Style="{StaticResource ModernButton}" Background="{StaticResource AppWarningBrush}" Foreground="{DynamicResource AppTextBrush}" Padding="15,7" Margin="0,0,15,0" Click="BtnBackup_Click" Visibility="Collapsed"/>
+                    
+                    <Button Content="🎨 Тема" Background="Transparent" Foreground="{StaticResource AppPrimaryBrush}" BorderThickness="1" BorderBrush="{StaticResource AppPrimaryBrush}" Padding="15,7" Margin="0,0,20,0" Click="BtnThemeToggle_Click" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    
+                    <Border Background="{StaticResource AppSurfaceBrush}" BorderBrush="{StaticResource AppBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="12,5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔍" VerticalAlignment="Center" Margin="5,0,10,0" Foreground="{StaticResource AppMutedTextBrush}"/>
+                            <TextBox x:Name="TxtSearch" Width="200" Background="Transparent" Foreground="{DynamicResource AppTextBrush}" BorderThickness="0" VerticalContentAlignment="Center" TextChanged="TxtSearch_TextChanged" Tag="Швидкий пошук..."/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <Ellipse x:Name="BtnProfile" Width="46" Height="46" Stroke="{StaticResource AppPrimaryBrush}" StrokeThickness="1.5" Cursor="Hand" MouseDown="BtnSettings_Click" Margin="20,0,0,0">
+                        <Ellipse.Fill>
+                            <ImageBrush x:Name="ImgUserAvatar" ImageSource="/Resources/default-avatar.png" Stretch="UniformToFill"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </StackPanel>
+            </Grid>
+
+            <!-- Filter Panel for Grades -->
+            <StackPanel x:Name="FilterPanel" Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15" Visibility="Collapsed">
+                <ComboBox x:Name="CmbFilterClass" Width="150" Margin="0,0,10,0" SelectionChanged="CmbFilter_Changed" Tag="Виберіть клас..."/>
+                <ComboBox x:Name="CmbFilterSubject" Width="180" SelectionChanged="CmbFilter_Changed" Tag="Виберіть предмет..."/>
+                <Button Content="❌ Скинути" Style="{StaticResource ModernButton}" Margin="10,0,0,0" Padding="10,5" Click="BtnClearFilter_Click"/>
+            </StackPanel>
+
+            <!-- DataGrid for standard CRUD -->
+            <!-- Universal Cards Panel for standard CRUD -->
+            <ScrollViewer x:Name="MainCardsGridBorder" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,20" Visibility="Collapsed">
+                <ListBox x:Name="MainCardsGrid" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="MainCardsGrid_SelectionChanged">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel ItemWidth="320"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,15,15"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="0" SnapsToDevicePixels="true" CornerRadius="15">
+                                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="true">
+                                                <Setter Property="Background" TargetName="Bd" Value="#1A10B981"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="true">
+                                                <Setter Property="Background" TargetName="Bd" Value="#0AFFFFFF"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="Black" BlurRadius="10" Opacity="0.1" ShadowDepth="2"/>
+                                </Border.Effect>
+                                <Grid Margin="15">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <Border Grid.RowSpan="2" Width="50" Height="50" CornerRadius="25" Background="#1510B981" Margin="0,0,15,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Icon}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,60,0">
+                                        <TextBlock Text="{Binding Title}" Foreground="{DynamicResource AppTextBrush}" FontSize="16" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Description}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                    
+                                    <Border Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#1A3B82F6" CornerRadius="10" Padding="8,4">
+                                        <TextBlock Text="{Binding Status}" Foreground="#3B82F6" FontSize="11" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </ScrollViewer>
+            
+            <!-- BEAUTIFUL STUDENTS GRID V3 -->
+            <Grid x:Name="StudentsGridPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Список учнів школи" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button Content="➕ Додати" Style="{StaticResource ModernButton}" Background="{StaticResource AppPrimaryBrush}" Margin="0,0,10,0" Click="BtnAdd_Click"/>
+                    </StackPanel>
+                </Grid>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ListBox x:Name="LstStudentsCards" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel ItemWidth="320"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Margin" Value="0,0,15,15"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderThickness="0" SnapsToDevicePixels="true">
+                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsSelected" Value="true">
+                                                    <Setter Property="Background" TargetName="Bd" Value="#1A10B981"/>
+                                                </Trigger>
+                                                <Trigger Property="IsMouseOver" Value="true">
+                                                    <Setter Property="Background" TargetName="Bd" Value="#0AFFFFFF"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15">
+                                    <Border.Effect>
+                                        <DropShadowEffect Color="Black" BlurRadius="10" Opacity="0.1" ShadowDepth="2"/>
+                                    </Border.Effect>
+                                    <Grid Margin="15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <!-- Avatar -->
+                                        <Border Grid.RowSpan="2" Width="50" Height="50" CornerRadius="25" Background="#1510B981" Margin="0,0,15,0" VerticalAlignment="Center">
+                                            <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding FullName}" Foreground="{DynamicResource AppTextBrush}" FontSize="16" FontWeight="Bold"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                <Border Background="#1A8B5CF6" CornerRadius="5" Padding="5,2" Margin="0,0,5,0">
+                                                    <TextBlock Text="{Binding ClassName}" Foreground="#8B5CF6" FontSize="11" FontWeight="Bold"/>
+                                                </Border>
+                                                <Border Background="#1A10B981" CornerRadius="5" Padding="5,2">
+                                                    <TextBlock Text="Учень" Foreground="#10B981" FontSize="11" FontWeight="Bold"/>
+                                                </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+            </Grid>
+            
+            <Grid x:Name="AchievementsPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="TxtAchievementsTitle" Text="Мої Досягнення" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AppPrimaryBrush}" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="AchievementsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel HorizontalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="200" Height="200" Background="{DynamicResource AppSurfaceBrush}" CornerRadius="15" Margin="10" Padding="15" BorderBrush="{DynamicResource AppPrimaryBrush}" BorderThickness="2">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="🏆" FontSize="50" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                                        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                                        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource AppMutedTextBrush}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Dashboard Panel -->
+            <!-- Dashboard Panel -->
+            <Grid x:Name="DashboardPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Visible">
+                <!-- Role-based dashboards will be toggled here -->
+                
+                <!-- 1. ADMIN DASHBOARD -->
+                <Grid x:Name="AdminDash" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Grid.Row="0" Margin="0,0,0,25" CornerRadius="20" Height="140">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{StaticResource AppPrimaryColor}" Offset="0"/>
+                                <GradientStop Color="#064E3B" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid Margin="30,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Панель Адміністратора" Foreground="White" FontSize="26" FontWeight="Black"/>
+                                <TextBlock Text="Повний контроль над системою KRSchool" Foreground="#E2E8F0" FontSize="14" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Width="80" Height="80" Background="#20FFFFFF" CornerRadius="40">
+                                <TextBlock Text="👑" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,20" Height="200">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="1*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Large Card spanning two rows -->
+                        <Border Grid.Column="0" Grid.RowSpan="2" Style="{StaticResource GlassCard}" Margin="0,0,15,0" Background="#1510B981">
+                            <StackPanel VerticalAlignment="Center" Margin="20,0">
+                                <TextBlock Text="👥 Студенти" Foreground="{StaticResource AppTextBrush}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock x:Name="TxtAdminTotalStudents" Text="0" Foreground="{DynamicResource AppPrimaryBrush}" FontSize="48" FontWeight="Black" Margin="0,10,0,0"/>
+                                <TextBlock Text="Кількість учнів у системі" Foreground="{StaticResource AppMutedTextBrush}" FontSize="12" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Small cards -->
+                        <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource GlassCard}" Margin="0,0,15,15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="👨‍🏫 Викладачі" Foreground="{StaticResource AppMutedTextBrush}" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock x:Name="TxtAdminTotalTeachers" Text="0" Foreground="{DynamicResource AppTextBrush}" FontSize="24" FontWeight="Black" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Column="2" Grid.Row="0" Style="{StaticResource GlassCard}" Margin="0,0,0,15">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="🏫 Класи" Foreground="{StaticResource AppMutedTextBrush}" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock x:Name="TxtAdminTotalClasses" Text="0" Foreground="{DynamicResource AppTextBrush}" FontSize="24" FontWeight="Black" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Style="{StaticResource GlassCard}" Background="#0A8B5CF6">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="⭐ Середній бал школи" Foreground="{StaticResource AppMutedTextBrush}" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock x:Name="TxtAdminAverageGrade" Text="0.0" Foreground="#8B5CF6" FontSize="32" FontWeight="Black" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="350"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="Останні системні події" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,15"/>
+                                <ItemsControl x:Name="LstAdminRecentEvents">
+                                    <TextBlock Text="• Система працює в штатному режимі" Foreground="{StaticResource AppTextBrush}" Margin="0,0,0,10"/>
+                                    <TextBlock Text="• Виявлено нові реєстрації" Foreground="{StaticResource AppTextBrush}" Margin="0,0,0,10"/>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="10,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Швидкі дії" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,15"/>
+                                <Button x:Name="BtnQuickAttendance" Content="✅ Відмітити відвідуваність" Style="{StaticResource ModernButton}" Margin="0,0,0,10" Background="{StaticResource AppSuccessBrush}" Click="BtnAttendance_Click"/>
+                                <Button Content="📅 Розклад на сьогодні" Style="{StaticResource ModernButton}" Margin="0,0,0,10" Click="BtnSchedule_Click"/>
+                                <Button x:Name="BtnQuickConspect" Content="📄 ШІ Конспект теми" Style="{StaticResource ModernButton}" Margin="0,0,0,10" Background="{StaticResource AppPrimaryBrush}" Click="BtnQuickConspect_Click"/>
+                                <Button x:Name="BtnQuickAudit" Content="📊 Переглянути звіт" Style="{StaticResource ModernButton}" Background="{StaticResource AppSurfaceLightBrush}" Click="BtnAuditLogs_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- 2. PARENT DASHBOARD -->
+                <Grid x:Name="ParentDash" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Grid.Row="0" Margin="0,0,0,25" CornerRadius="20" Height="140">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#4F46E5" Offset="0"/>
+                                <GradientStop Color="#312E81" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid Margin="30,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Кабінет Батьків" Foreground="White" FontSize="26" FontWeight="Black"/>
+                                <TextBlock Text="Слідкуйте за успіхами вашої дитини в реальному часі" Foreground="#E2E8F0" FontSize="14" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Width="80" Height="80" Background="#20FFFFFF" CornerRadius="40">
+                                <TextBlock Text="🏠" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="350"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Успішність дітей" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                            <ItemsControl x:Name="LstParentChildrenSummary">
+                                <!-- Generated in C# -->
+                            </ItemsControl>
+                        </StackPanel>
+                        
+                        <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="20,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Шкільні оголошення" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                                <ItemsControl x:Name="LstParentAnnouncements">
+                                    <TextBlock Text="• Наступного тижня батьківські збори" Foreground="White" Margin="0,0,0,10"/>
+                                    <TextBlock Text="• Оновлено меню в їдальні" Foreground="White" Margin="0,0,0,10"/>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- 3. TEACHER DASHBOARD -->
+                <Grid x:Name="TeacherDash" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Grid.Row="0" Margin="0,0,0,25" CornerRadius="20" Height="140">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#F59E0B" Offset="0"/>
+                                <GradientStop Color="#B45309" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid Margin="30,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Кабінет Вчителя" Foreground="White" FontSize="26" FontWeight="Black"/>
+                                <TextBlock x:Name="TxtTeacherWelcome" Text="Вітаємо!" Foreground="#E2E8F0" FontSize="14" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Width="80" Height="80" Background="#20FFFFFF" CornerRadius="40">
+                                <TextBlock Text="👨‍🏫" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="Сьогоднішні заняття" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                                <ItemsControl x:Name="LstTeacherTodayLessons"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="10,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Перевірка ДЗ" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                                <TextBlock x:Name="TxtTeacherPendingHomework" Text="У вас 0 робіт очікують перевірки" Foreground="{StaticResource AppMutedTextBrush}"/>
+                                <Button Content="Перейти до перевірки" Style="{StaticResource ModernButton}" Margin="0,15,0,0" Click="BtnTeacherReview_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- 4. STUDENT DASHBOARD -->
+                <Grid x:Name="StudentDash" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Border Grid.Row="0" Margin="0,0,0,25" CornerRadius="20" Height="140">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#10B981" Offset="0"/>
+                                <GradientStop Color="#047857" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid Margin="30,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Твій Прогрес" Foreground="White" FontSize="26" FontWeight="Black"/>
+                                <TextBlock x:Name="TxtStudentMotto" Text="Сьогодні чудовий день!" Foreground="#E2E8F0" FontSize="14" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Width="80" Height="80" Background="#20FFFFFF" CornerRadius="40">
+                                <TextBlock Text="🎓" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,20,0">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Мій GPA" HorizontalAlignment="Center" Foreground="{StaticResource AppMutedTextBrush}"/>
+                                <TextBlock x:Name="TxtStudentGPA" Text="10.5" FontSize="48" FontWeight="Black" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Топ 5 в класі" FontSize="12" Foreground="#10B981" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="0,0,10,0">
+                            <StackPanel>
+                                <TextBlock Text="Наступний урок" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                                <TextBlock x:Name="TxtStudentNextLesson" Text="Завантаження..." FontSize="16"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource GlassCard}" Margin="10,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Домашні завдання" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                                <TextBlock x:Name="TxtStudentHomeworkCount" Text="0 завдань" Foreground="{StaticResource AppMutedTextBrush}"/>
+                                <Button Content="Відкрити ДЗ" Style="{StaticResource ModernButton}" Margin="0,15,0,0" Click="BtnStudentOpenHW_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- Analytics Panel (with redone charts) -->
+            <Grid x:Name="AnalyticsPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Text="📊 Аналітика успішності" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,25"/>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,10,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Середній бал по класах" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,15"/>
+                            <lvc:CartesianChart x:Name="AvgGradesChart" Grid.Row="1" Background="Transparent"/>
+                        </Grid>
+                    </Border>
+                    
+                    <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="10,0,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Розподіл учнів" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,15"/>
+                            <lvc:PieChart x:Name="StudentsPieChart" Grid.Row="1" Background="Transparent"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- Visual Schedule Panel -->
+            <Grid x:Name="SchedulePanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="Оберіть клас:" VerticalAlignment="Center" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,10,0" FontSize="14"/>
+                    <ComboBox x:Name="CmbScheduleClass" Width="200" Height="32" SelectionChanged="CmbScheduleClass_SelectionChanged"/>
+                </StackPanel>
+                
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <Grid x:Name="ScheduleGrid">
+                        <!-- Generated in C# -->
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- AI Assistant Panel -->
+            <Grid x:Name="AIPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="🤖 ШІ-Асистент KRSchool" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,20"/>
+                <Border Grid.Row="1" Style="{StaticResource GlassCard}" Margin="0,0,0,15">
+                    <ScrollViewer x:Name="AIScroll">
+                        <StackPanel x:Name="AIChatStack">
+                            <Border Background="{StaticResource AppSurfaceLightBrush}" Padding="15" CornerRadius="10" Margin="0,0,50,10">
+                                <TextBlock Text="Привіт! Я ваш ШІ-асистент. Я можу проаналізувати успішність, розклад або допомогти з налаштуваннями. Що вас цікавить?" Foreground="{DynamicResource AppTextBrush}" TextWrapping="Wrap"/>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtAIInput" Height="45" VerticalContentAlignment="Center" Padding="15,0"/>
+                    <Button Grid.Column="1" Content="Запитати" Style="{StaticResource ModernButton}" Margin="10,0,0,0" Width="120" Click="BtnAISend_Click"/>
+                </Grid>
+            </Grid>
+
+            <!-- Removed Map Panel, now in SchoolMapWindow.xaml -->
+            
+            <!-- Interactive Academic Calendar Panel -->
+            <Grid x:Name="CalendarPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Text="📅 Академічний календар" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,25"/>
+
+                <Border Grid.Row="1" Style="{StaticResource GlassCard}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                            <Button Content="◀" Style="{StaticResource ModernButton}" Background="Transparent" Width="40" Click="BtnPrevMonth_Click"/>
+                            <TextBlock x:Name="TxtCalendarMonth" Text="ТРАВЕНЬ 2026" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Width="200" TextAlignment="Center" VerticalAlignment="Center"/>
+                            <Button Content="▶" Style="{StaticResource ModernButton}" Background="Transparent" Width="40" Click="BtnNextMonth_Click"/>
+                        </StackPanel>
+
+                        <UniformGrid Grid.Row="1" x:Name="CalendarGrid" Columns="7" Rows="6">
+                            <!-- Calendar cells will be generated in C# -->
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Profile Details Panel (Right Side Slide-out) -->
+            <Border x:Name="ProfileSidePanel" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Width="350" Margin="0,0,0,20" Visibility="Collapsed" Background="{StaticResource AppSurfaceBrush}" BorderBrush="{StaticResource AppBorderBrush}" BorderThickness="1,0,0,0" Panel.ZIndex="100">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <Button Content="✕" HorizontalAlignment="Right" Background="Transparent" Foreground="{StaticResource AppMutedTextBrush}" BorderThickness="0" FontSize="18" Click="BtnCloseProfile_Click"/>
+                    
+                    <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,20">
+                        <Ellipse Width="100" Height="100" Stroke="{StaticResource AppPrimaryBrush}" StrokeThickness="2">
+                            <Ellipse.Fill>
+                                <ImageBrush x:Name="ImgProfileDetail" Stretch="UniformToFill"/>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <TextBlock x:Name="TxtProfileName" Text="Прізвище Ім'я" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center" Margin="0,15,0,5"/>
+                        <Border Background="#2010B981" CornerRadius="10" Padding="10,4" HorizontalAlignment="Center">
+                            <TextBlock x:Name="TxtProfileRole" Text="Учень" Foreground="{StaticResource AppPrimaryBrush}" FontSize="12" FontWeight="Bold"/>
+                        </Border>
+                        
+                        <!-- Gamification Visuals -->
+                        <StackPanel x:Name="GamificationStack" Margin="0,15,0,0">
+                            <Grid>
+                                <TextBlock Text="Рівень 5" x:Name="TxtProfileLevel" Foreground="{DynamicResource AppTextBrush}" FontSize="11" FontWeight="Bold"/>
+                                <TextBlock Text="1250 / 2000 XP" x:Name="TxtProfileXP" Foreground="{StaticResource AppMutedTextBrush}" FontSize="11" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <ProgressBar x:Name="PbProfileXP" Height="6" Value="62" Margin="0,5,0,0" Background="#10FFFFFF" Foreground="{StaticResource AppPrimaryBrush}" BorderThickness="0">
+                                <ProgressBar.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="3"/>
+                                    </Style>
+                                </ProgressBar.Resources>
+                            </ProgressBar>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="2" Margin="0,20,0,0">
+                        <StackPanel>
+                            <TextBlock Text="ІНФОРМАЦІЯ" Foreground="{StaticResource AppMutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="0,0,0,15"/>
+                            
+                            <StackPanel Margin="0,0,0,15">
+                                <TextBlock Text="Email / Телефон" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="12"/>
+                                <TextBlock x:Name="TxtProfileContact" Text="не вказано" Foreground="{DynamicResource AppTextBrush}" FontSize="14" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            
+                            <StackPanel Margin="0,0,0,15">
+                                <TextBlock Text="Додатково" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="12"/>
+                                <TextBlock x:Name="TxtProfileDetails" Text="..." Foreground="{DynamicResource AppTextBrush}" FontSize="14" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <TextBlock Text="ДОСЯГНЕННЯ" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="0,15,0,15"/>
+                            <WrapPanel x:Name="ProfileAchievementsStack" Margin="0,0,0,20">
+                                <Border ToolTip="Відмінник" Background="#20F59E0B" Width="40" Height="40" CornerRadius="20" Margin="0,0,10,0">
+                                    <TextBlock Text="🏆" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </WrapPanel>
+
+                            <TextBlock Text="КАСТОМІЗАЦІЯ" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11" FontWeight="Bold" Margin="0,15,0,15"/>
+                            <TextBlock Text="Акцентний колір" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="12" Margin="0,0,0,10"/>
+                            <WrapPanel>
+                                <Button Width="30" Height="30" Background="#10B981" Margin="0,0,8,8" Click="BtnAccentColor_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                                <Button Width="30" Height="30" Background="#3B82F6" Margin="0,0,8,8" Click="BtnAccentColor_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                                <Button Width="30" Height="30" Background="#8B5CF6" Margin="0,0,8,8" Click="BtnAccentColor_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                                <Button Width="30" Height="30" Background="#EC4899" Margin="0,0,8,8" Click="BtnAccentColor_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                                <Button Width="30" Height="30" Background="#F59E0B" Margin="0,0,8,8" Click="BtnAccentColor_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                                <Button Width="30" Height="30" Background="#6366F1" Margin="0,0,8,8" Click="BtnAccentColor_Click" Style="{StaticResource ModernButton}" Padding="0"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Chat Panel -->
+            <Grid x:Name="ChatPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Border Style="{StaticResource GlassCard}" Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Контакти" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,15"/>
+                        <ListBox x:Name="LstChatContacts" Grid.Row="1" Background="Transparent" BorderThickness="0" SelectionChanged="LstChatContacts_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                                        <Ellipse Width="32" Height="32" Fill="{DynamicResource AppPrimaryBrush}" Margin="0,0,10,0">
+                                            <Ellipse.OpacityMask>
+                                                <VisualBrush>
+                                                    <VisualBrush.Visual>
+                                                        <TextBlock Text="{Binding Username[0]}" Foreground="White" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                                    </VisualBrush.Visual>
+                                                </VisualBrush>
+                                            </Ellipse.OpacityMask>
+                                        </Ellipse>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Username}" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding RoleName}" Foreground="{DynamicResource AppMutedTextBrush}" FontSize="11"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="10,0,0,0">
+                    <Grid x:Name="ChatMessagesGrid" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock x:Name="TxtChatPartner" Text="Чат" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,15"/>
+                        
+                        <ScrollViewer x:Name="ChatScrollViewer" Grid.Row="1" Margin="0,0,0,15" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="ChatMessagesControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding BgColor}" CornerRadius="10" Padding="12,8" Margin="0,0,0,10" HorizontalAlignment="{Binding Align}" MaxWidth="400">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Content}" Foreground="{Binding TextColor}" TextWrapping="Wrap"/>
+                                                <TextBlock Text="{Binding Time}" Foreground="{Binding TextColor}" FontSize="9" Opacity="0.7" HorizontalAlignment="Right" Margin="0,2,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtChatMessage" Height="40" VerticalContentAlignment="Center" Padding="15,0" KeyDown="TxtChatMessage_KeyDown"/>
+                            <Button Grid.Column="1" Content="Відправити" Style="{StaticResource ModernButton}" Margin="10,0,0,0" Width="100" Click="BtnSendChatMessage_Click"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Electronic Journal Panel -->
+            <Grid x:Name="JournalPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="Оберіть клас:" VerticalAlignment="Center" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,10,0" FontSize="14"/>
+                    <ComboBox x:Name="CmbJournalClass" Width="150" Height="32" Margin="0,0,20,0" SelectionChanged="CmbJournalFilters_SelectionChanged"/>
+                    <TextBlock Text="Оберіть предмет:" VerticalAlignment="Center" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,10,0" FontSize="14"/>
+                    <ComboBox x:Name="CmbJournalSubject" Width="150" Height="32" SelectionChanged="CmbJournalFilters_SelectionChanged"/>
+                </StackPanel>
+                
+                <Border Grid.Row="1" CornerRadius="8" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" ClipToBounds="True">
+                    <DataGrid x:Name="JournalDataGrid" BorderThickness="0" 
+                              Background="{DynamicResource AppSurfaceBrush}" RowBackground="{DynamicResource AppSurfaceBrush}" 
+                              AlternatingRowBackground="{DynamicResource AppBackgroundBrush}" 
+                              Foreground="{DynamicResource AppTextBrush}" RowHeight="35" AutoGenerateColumns="True" IsReadOnly="True">
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- Admin Panel (Data Cleaning, etc) -->
+            <Grid x:Name="AdminPanel" Grid.Row="1" Margin="0,0,0,20" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="🛡️ Панель адміністратора" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,25"/>
+                
+                <UniformGrid Grid.Row="1" Columns="2" VerticalAlignment="Top">
+                    <Border Style="{StaticResource GlassCard}" Margin="0,0,10,10" Height="180">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="🧹 Очищення бази даних" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="Видаляє записи без зв'язків та оптимізує БД" Foreground="{StaticResource AppMutedTextBrush}" TextWrapping="Wrap" Margin="0,0,0,20"/>
+                            <Button Content="Запустити очищення" Style="{StaticResource ModernButton}" Background="{StaticResource AppWarningBrush}" Click="BtnCleanDB_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource GlassCard}" Margin="10,0,0,10" Height="180">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="📜 SQL Аудит (Triggers)" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="Перегляд логів змін через тригери БД" Foreground="{StaticResource AppMutedTextBrush}" TextWrapping="Wrap" Margin="0,0,0,20"/>
+                            <Button Content="Відкрити SQL Лог" Style="{StaticResource ModernButton}" Background="{StaticResource AppPrimaryBrush}" Click="BtnSQLLog_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource GlassCard}" Margin="0,10,10,0" Height="180">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="🏆 Генератор грамот" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="Створення PDF/PNG дипломів для учнів" Foreground="{StaticResource AppMutedTextBrush}" TextWrapping="Wrap" Margin="0,0,0,20"/>
+                            <Button Content="Відкрити генератор" Style="{StaticResource ModernButton}" Background="{StaticResource AppSuccessBrush}" Click="BtnCertificateGen_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource GlassCard}" Margin="10,10,0,0" Height="180">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="🔑 Шифрування" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="Статус: Шифрування PII активне" Foreground="{StaticResource AppSuccessBrush}" TextWrapping="Wrap" Margin="0,0,0,20"/>
+                            <Button Content="Налаштувати ключі" Style="{StaticResource ModernButton}" Background="{StaticResource AppSurfaceBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+            </Grid>
+
+            <!-- Bottom Action Panel -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnArchive" Content="🎓 Випуск/Архів" Style="{StaticResource ModernButton}" Background="{DynamicResource AppPrimaryBrush}" Margin="0,0,10,0" Click="BtnArchive_Click" Visibility="Collapsed" />
+                <Button x:Name="BtnAutoSchedule" Content="⚡ Авто-розклад" Style="{StaticResource ModernButton}" Background="{DynamicResource AppPrimaryBrush}" Margin="0,0,10,0" Click="BtnAutoSchedule_Click" Visibility="Collapsed" />
+                <Button x:Name="BtnOptimizeSchedule" Content="🪄 AI Оптимізація" Style="{StaticResource ModernButton}" Background="{DynamicResource AppPrimaryBrush}" Margin="0,0,10,0" Click="BtnOptimizeSchedule_Click" Visibility="Collapsed" />
+                <Button x:Name="BtnTakeTest" Content="Пройти тест" Style="{StaticResource ModernButton}" Background="{DynamicResource AppWarningBrush}" Margin="0,0,10,0" Click="BtnTakeTest_Click" Visibility="Collapsed" />
+                <Button x:Name="BtnSendTelegram" Content="Відправити оцінки в ТГ" Style="{StaticResource ModernButton}" Background="#0088cc" Margin="0,0,10,0" Click="BtnSendTelegram_Click" Visibility="Collapsed" />
+                <Button x:Name="BtnGenerateQR" Content="QR-Перепустка" Style="{StaticResource ModernButton}" Background="{DynamicResource AppSuccessBrush}" Margin="0,0,10,0" Click="BtnGenerateQR_Click" Visibility="Collapsed" />
+                <Button x:Name="BtnExport" Content="Експорт CSV" Style="{StaticResource ModernButton}" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppPrimaryBrush}" Margin="0,0,10,0" Click="BtnExport_Click" />
+                <Button x:Name="BtnReportPDF" Content="PDF Табель" Style="{StaticResource ModernButton}" Background="{DynamicResource AppPrimaryBrush}" Margin="0,0,10,0" Click="BtnReportPDF_Click" />
+                <Button x:Name="BtnAdd" Content="Додати" Style="{StaticResource ModernButton}" Background="{DynamicResource AppSuccessBrush}" Margin="0,0,10,0" Click="BtnAdd_Click" />
+                <Button x:Name="BtnEdit" Content="Редагувати" Style="{StaticResource ModernButton}" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,10,0" Click="BtnEdit_Click" />
+                <Button x:Name="BtnDelete" Content="Видалити" Style="{StaticResource ModernButton}" Background="{DynamicResource AppDangerBrush}" Click="BtnDelete_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

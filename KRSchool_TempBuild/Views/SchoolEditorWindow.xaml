@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="KRSCHOOL.Views.SchoolEditorWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Редактор школи (Кабінети)" Height="450" Width="600" WindowStartupLocation="CenterScreen" Background="Transparent" WindowStyle="None" AllowsTransparency="True">
+  <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15" Margin="15">
+    <Border.Effect>
+      <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.3" ShadowDepth="5" />
+    </Border.Effect>
+    <Grid Margin="20">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1*" />
+        <ColumnDefinition Width="1*" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Margin="0,0,10,0">
+        <TextBlock Text="Список кабінетів" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,10" />
+        <ListBox x:Name="LstCabinets" Height="300" SelectionChanged="LstCabinets_SelectionChanged" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" BorderBrush="{DynamicResource AppBorderBrush}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel>
+                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                <TextBlock Text="{Binding Type}" FontSize="11" Opacity="0.7" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Margin="10,0,0,0">
+        <TextBlock Text="Редагування" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,0,10" />
+        <TextBlock Text="Назва:" Foreground="{DynamicResource AppTextBrush}" />
+        <TextBox x:Name="TxtName" Margin="0,0,0,10" Padding="5" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" BorderBrush="{DynamicResource AppBorderBrush}" />
+        <TextBlock Text="Тип (Клас, Лабораторія тощо):" Foreground="{DynamicResource AppTextBrush}" />
+        <TextBox x:Name="TxtType" Margin="0,0,0,10" Padding="5" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" BorderBrush="{DynamicResource AppBorderBrush}" />
+        <TextBlock Text="Місткість:" Foreground="{DynamicResource AppTextBrush}" />
+        <TextBox x:Name="TxtCapacity" Margin="0,0,0,20" Padding="5" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" BorderBrush="{DynamicResource AppBorderBrush}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Видалити" Width="80" Margin="0,0,10,0" Padding="5" Background="IndianRed" Foreground="White" BorderThickness="0" Click="BtnDelete_Click" />
+          <Button Content="Очистити" Width="80" Margin="0,0,10,0" Padding="5" Background="{DynamicResource AppBorderBrush}" Foreground="White" BorderThickness="0" Click="BtnClear_Click" />
+          <Button Content="Зберегти" Width="80" Padding="5" Background="{StaticResource AppAccentBrush}" Foreground="White" BorderThickness="0" Click="BtnSave_Click" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

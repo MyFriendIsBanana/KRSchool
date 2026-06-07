@@ -1,0 +1,171 @@
+<Window x:Class="KRSCHOOL.Views.SchoolMapWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Інтерактивна мапа школи" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="{DynamicResource AppBackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Border Background="{DynamicResource AppSurfaceBrush}" Padding="20,15" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="&#xE809; ІНТЕРАКТИВНА МАПА" FontFamily="Segoe MDL2 Assets" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AppTextBrush}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="Крутіть коліщатко миші для масштабування, затисніть ліву кнопку для переміщення" Foreground="{DynamicResource AppMutedTextBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FontStyle="Italic"/>
+            </Grid>
+        </Border>
+
+        <!-- Map Container -->
+        <Border Grid.Row="1" ClipToBounds="True" Background="#0A0F1E">
+            <Canvas x:Name="MapCanvas" 
+                    MouseWheel="MapCanvas_MouseWheel" 
+                    MouseLeftButtonDown="MapCanvas_MouseLeftButtonDown"
+                    MouseLeftButtonUp="MapCanvas_MouseLeftButtonUp"
+                    MouseMove="MapCanvas_MouseMove">
+                
+                <Canvas.RenderTransform>
+                    <MatrixTransform x:Name="MapTransform"/>
+                </Canvas.RenderTransform>
+
+                <!-- Map Grid (Visual aid) -->
+                <Path Stroke="#15FFFFFF" StrokeThickness="1">
+                    <Path.Data>
+                        <GeometryGroup>
+                            <LineGeometry StartPoint="0,200" EndPoint="3000,200"/>
+                            <LineGeometry StartPoint="0,400" EndPoint="3000,400"/>
+                            <LineGeometry StartPoint="0,600" EndPoint="3000,600"/>
+                            <LineGeometry StartPoint="0,800" EndPoint="3000,800"/>
+                            <LineGeometry StartPoint="0,1000" EndPoint="3000,1000"/>
+                            <LineGeometry StartPoint="400,0" EndPoint="400,2000"/>
+                            <LineGeometry StartPoint="800,0" EndPoint="800,2000"/>
+                            <LineGeometry StartPoint="1200,0" EndPoint="1200,2000"/>
+                        </GeometryGroup>
+                    </Path.Data>
+                </Path>
+
+                <!-- Academic Block - Floor 1 -->
+                <Border Canvas.Left="200" Canvas.Top="200" Width="1000" Height="400" Background="#10FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="2" CornerRadius="20">
+                    <Grid>
+                        <TextBlock Text="ГОЛОВНИЙ КОРПУС — 1 ПОВЕРХ" Foreground="#50FFFFFF" Margin="30" FontWeight="Bold" FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <WrapPanel Margin="50,100,50,50">
+                            <!-- Room 101 -->
+                            <Border Width="180" Height="120" Background="#3010B981" BorderBrush="#8010B981" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Кабінет 101">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="МАТЕМАТИКА" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                    <TextBlock Text="Каб 101" Foreground="#A0FFFFFF" FontSize="12" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Room 102 -->
+                            <Border Width="180" Height="120" Background="#303B82F6" BorderBrush="#803B82F6" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Кабінет 102">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="ФІЗИКА" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                    <TextBlock Text="Каб 102" Foreground="#A0FFFFFF" FontSize="12" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Medical -->
+                            <Border Width="180" Height="120" Background="#30EF4444" BorderBrush="#80EF4444" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Медпункт">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE9F5;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="МЕДПУНКТ" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Library -->
+                            <Border Width="390" Height="120" Background="#30F59E0B" BorderBrush="#80F59E0B" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Бібліотека">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8F1;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="БІБЛІОТЕКА" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Sports Block -->
+                <Border Canvas.Left="1300" Canvas.Top="200" Width="600" Height="850" Background="#10FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="2" CornerRadius="20">
+                    <Grid>
+                        <TextBlock Text="СПОРТКОМПЛЕКС" Foreground="#50FFFFFF" Margin="30" FontWeight="Bold" FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <StackPanel Margin="50,100,50,50">
+                            <!-- Gym -->
+                            <Border Height="250" Background="#3010B981" BorderBrush="#8010B981" BorderThickness="2" Margin="0,0,0,30" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Спортзал">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE753;" FontFamily="Segoe MDL2 Assets" FontSize="60" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="ГОЛОВНИЙ ЗАЛ" Foreground="{DynamicResource AppTextBrush}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Pool -->
+                            <Border Height="250" Background="#303B82F6" BorderBrush="#803B82F6" BorderThickness="2" Margin="0,0,0,30" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Басейн">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8CA;" FontFamily="Segoe MDL2 Assets" FontSize="60" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="БАСЕЙН" Foreground="{DynamicResource AppTextBrush}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Academic Block - Floor 2 -->
+                <Border Canvas.Left="200" Canvas.Top="650" Width="1000" Height="400" Background="#10FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="2" CornerRadius="20">
+                    <Grid>
+                        <TextBlock Text="ГОЛОВНИЙ КОРПУС — 2 ПОВЕРХ" Foreground="#50FFFFFF" Margin="30" FontWeight="Bold" FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <WrapPanel Margin="50,100,50,50">
+                            <!-- Room 201 -->
+                            <Border Width="180" Height="120" Background="#308B5CF6" BorderBrush="#808B5CF6" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Кабінет 201">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE9F6;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="ХІМІЯ" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                    <TextBlock Text="Каб 201" Foreground="#A0FFFFFF" FontSize="12" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Room 202 -->
+                            <Border Width="180" Height="120" Background="#30EC4899" BorderBrush="#80EC4899" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Кабінет 202">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE736;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="БІОЛОГІЯ" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                    <TextBlock Text="Каб 202" Foreground="#A0FFFFFF" FontSize="12" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Room 203 -->
+                            <Border Width="180" Height="120" Background="#30F59E0B" BorderBrush="#80F59E0B" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Кабінет 203">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE8D6;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="МУЗИКА" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                    <TextBlock Text="Каб 203" Foreground="#A0FFFFFF" FontSize="12" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Teachers Room -->
+                            <Border Width="180" Height="120" Background="#306366F1" BorderBrush="#806366F1" BorderThickness="2" Margin="15" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Учительська">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE82D;" FontFamily="Segoe MDL2 Assets" FontSize="40" Foreground="{DynamicResource AppTextBrush}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="УЧИТЕЛЬСЬКА" Foreground="{DynamicResource AppTextBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                
+                <!-- Canteen -->
+                <Border Canvas.Left="200" Canvas.Top="1100" Width="1000" Height="300" Background="#10FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="2" CornerRadius="20">
+                    <Grid>
+                        <TextBlock Text="ЇДАЛЬНЯ ТА КАФЕТЕРІЙ" Foreground="#50FFFFFF" Margin="30" FontWeight="Bold" FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <Border Width="800" Height="150" Background="#30F43F5E" BorderBrush="#80F43F5E" BorderThickness="2" Margin="0,100,0,0" CornerRadius="12" Cursor="Hand" MouseDown="Room_Click" Tag="Їдальня">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="60" Foreground="{DynamicResource AppTextBrush}" Margin="0,0,30,0"/>
+                                <TextBlock Text="ГОЛОВНИЙ КАФЕТЕРІЙ" Foreground="{DynamicResource AppTextBrush}" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+            </Canvas>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="KRSCHOOL.Views.BackupRestoreWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Керування Базою Даних (DBA)" Height="380" Width="450" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+  <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15" Margin="15">
+    <Border.Effect>
+      <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.3" ShadowDepth="5" />
+    </Border.Effect>
+    <Grid Margin="20">
+      <StackPanel>
+        <TextBlock Text="Керування Резервними Копіями (DBA Tools)" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20" />
+        <Button x:Name="BtnBackup" Content="Створити Резервну Копію (Backup)" Height="40" Background="#4CAF50" Foreground="White" FontWeight="Bold" Click="BtnBackup_Click" />
+        <TextBlock Text="Зберігає поточний стан бази даних у файл." FontSize="12" Foreground="Gray" HorizontalAlignment="Center" Margin="0,2,0,15" />
+        <Button x:Name="BtnVerify" Content="Створити Тестову Копію (Verify)" Height="40" Background="#2196F3" Foreground="White" FontWeight="Bold" Click="BtnVerify_Click" />
+        <TextBlock Text="Розгортає бекап у SchoolDB_v2_Test для перевірки." FontSize="12" Foreground="Gray" HorizontalAlignment="Center" Margin="0,2,0,15" />
+        <Button x:Name="BtnRestore" Content="Відновити в Основну Базу (Restore)" Height="40" Background="#F44336" Foreground="White" FontWeight="Bold" Click="BtnRestore_Click" />
+        <TextBlock Text="УВАГА: Перезаписує SchoolDB_v2 даними з бекапу!" FontSize="12" Foreground="Red" HorizontalAlignment="Center" Margin="0,2,0,0" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

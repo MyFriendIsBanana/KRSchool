@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="KRSCHOOL.TestEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Редагування Тесту" Height="500" Width="500" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent">
+  <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15" Margin="15">
+    <Border.Effect>
+      <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.3" ShadowDepth="5" />
+    </Border.Effect>
+    <Grid Margin="10">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0">
+        <TextBlock Text="Назва тесту:" />
+        <TextBox x:Name="TxtTitle" Height="30" Margin="0,5,0,10" />
+        <TextBlock Text="Предмет:" />
+        <ComboBox x:Name="CmbSubject" Height="30" Margin="0,5,0,10" DisplayMemberPath="SubjectName" SelectedValuePath="SubjectId" />
+      </StackPanel>
+      <TextBlock Grid.Row="1" Text="Питання (спрощений ввід: кожне питання з нового рядка, правильна відповідь перша, варіанти через кому):" TextWrapping="Wrap" Margin="0,0,0,5" />
+      <TextBox Grid.Row="2" x:Name="TxtQuestions" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" Margin="0,0,0,10" ToolTip="Формат: Питання? | Правильна відповідь | Варіант 2 | Варіант 3" />
+      <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Скасувати" Width="100" Height="35" Margin="0,0,10,0" Click="BtnCancel_Click" />
+        <Button Content="Зберегти" Width="100" Height="35" Click="BtnSave_Click" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

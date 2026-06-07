@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="KRSCHOOL.HomeworkEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Домашнє завдання" Height="450" Width="450" Background="Transparent" Foreground="{DynamicResource AppTextBrush}" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True">
+  <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15" Margin="15">
+    <Border.Effect>
+      <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.3" ShadowDepth="5" />
+    </Border.Effect>
+    <Grid Margin="20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <TextBlock x:Name="LblLesson" Text="Урок (Розклад):" Foreground="{DynamicResource AppTextBrush}" />
+      <ComboBox x:Name="CmbSchedule" Grid.Row="1" Margin="0,5,0,10" Height="30" Foreground="{DynamicResource AppTextBrush}" />
+      <StackPanel x:Name="ClassPanel" Grid.Row="2" Visibility="Collapsed">
+        <TextBlock Text="Клас:" Foreground="{DynamicResource AppTextBrush}" />
+        <ComboBox x:Name="CmbClass" Margin="0,5,0,10" Height="30" Foreground="{DynamicResource AppTextBrush}" />
+      </StackPanel>
+      <StackPanel x:Name="StudentPanel" Grid.Row="3">
+        <TextBlock x:Name="LblStudent" Text="Учень:" Foreground="{DynamicResource AppTextBrush}" />
+        <ComboBox x:Name="CmbStudent" Margin="0,5,0,10" Height="30" Foreground="{DynamicResource AppTextBrush}" />
+        <TextBlock x:Name="TxtStudentReadOnly" Visibility="Collapsed" Margin="0,5,0,10" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AppPrimaryBrush}" />
+      </StackPanel>
+      <Grid Grid.Row="4" Margin="0,0,0,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+          <TextBlock x:Name="LblFile" Text="Скидання завдання:" Foreground="{DynamicResource AppTextBrush}" />
+          <TextBox x:Name="TxtFile" Margin="0,5,0,0" Height="30" VerticalContentAlignment="Center" IsReadOnly="True" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" />
+        </StackPanel>
+        <Button Grid.Column="1" Content="..." Width="40" Height="30" Margin="0,20,0,0" Style="{DynamicResource ModernButton}" Click="BtnBrowseFile_Click" />
+      </Grid>
+      <StackPanel x:Name="ReviewPanel" Grid.Row="5" Grid.RowSpan="2">
+        <TextBlock Text="Відгук вчителя:" Foreground="{DynamicResource AppTextBrush}" />
+        <TextBox x:Name="TxtFeedback" Margin="0,5,0,10" Height="60" VerticalContentAlignment="Top" AcceptsReturn="True" TextWrapping="Wrap" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+          <TextBlock Text="Оцінка:" VerticalAlignment="Center" Margin="0,0,5,0" Foreground="{DynamicResource AppTextBrush}" />
+          <TextBox x:Name="TxtGrade" Width="50" Height="30" VerticalContentAlignment="Center" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Скасувати" Width="100" Margin="0,0,10,0" Style="{DynamicResource ModernButton}" Background="{DynamicResource AppSurfaceBrush}" Foreground="{DynamicResource AppTextBrush}" Click="BtnCancel_Click" />
+        <Button x:Name="BtnSave" Content="Зберегти" Width="100" Style="{DynamicResource ModernButton}" Background="{DynamicResource AppSuccessBrush}" Click="BtnSave_Click" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

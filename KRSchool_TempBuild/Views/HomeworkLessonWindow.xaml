@@ -1,0 +1,86 @@
+<Window x:Class="KRSCHOOL.HomeworkLessonWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управління домашнім завданням" Height="500" Width="600"
+        WindowStartupLocation="CenterOwner" Background="#0A0F1E" Foreground="White"
+        WindowStyle="None" AllowsTransparency="True">
+    <Window.Resources>
+        <Style x:Key="GlassCard" TargetType="Border">
+            <Setter Property="Background" Value="#15FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#30FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+    </Window.Resources>
+    
+    <Border BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="20" Background="#0A0F1E">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <Grid>
+                    <TextBlock x:Name="TxtHeader" Text="Домашнє завдання: Математика" FontSize="20" FontWeight="Bold"/>
+                    <Button Content="✕" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Foreground="Gray" Click="BtnCancel_Click" FontSize="18"/>
+                </Grid>
+                <TextBlock x:Name="TxtSubHeader" Text="11-А клас | Понеділок, 1 урок" Foreground="#88FFFFFF" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Content Area -->
+            <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0">
+                <TabItem Header="Завдання" Style="{StaticResource {x:Type TabItem}}">
+                    <StackPanel Margin="0,15,0,0">
+                        <TextBlock Text="Опис завдання:" Margin="0,0,0,5" Foreground="#AAFFFFFF"/>
+                        <TextBox x:Name="TxtHomeworkDesc" Height="150" TextWrapping="Wrap" AcceptsReturn="True" 
+                                 Background="#10FFFFFF" Foreground="White" BorderBrush="#30FFFFFF" Padding="10"/>
+                        
+                        <StackPanel x:Name="TeacherOnlyPanel" Visibility="Collapsed" Margin="0,15,0,0">
+                            <Button Content="Зберегти завдання" Click="BtnSaveHomework_Click" 
+                                    Background="#10B981" Foreground="White" Padding="15,8" BorderThickness="0"/>
+                        </StackPanel>
+
+                        <StackPanel x:Name="StudentOnlyPanel" Visibility="Collapsed" Margin="0,15,0,0">
+                            <Border Style="{StaticResource GlassCard}" Background="#05FFFFFF">
+                                <StackPanel>
+                                    <TextBlock Text="Ваше рішення:" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                    <TextBlock x:Name="TxtSubmissionStatus" Text="Ще не здано" Foreground="#F59E0B" Margin="0,0,0,10"/>
+                                    <Button x:Name="BtnUpload" Content="📁 Завантажити файл (Фото/Відео/Документ)" Click="BtnUpload_Click" 
+                                            Background="#3B82F6" Foreground="White" Padding="15,8" BorderThickness="0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </TabItem>
+                
+                <TabItem x:Name="TabSubmissions" Header="Здані роботи" Visibility="Collapsed">
+                    <Grid Margin="0,15,0,0">
+                        <DataGrid x:Name="DgSubmissions" AutoGenerateColumns="False" IsReadOnly="True" 
+                                  Background="Transparent" BorderThickness="0" Foreground="White"
+                                  RowBackground="#05FFFFFF" AlternatingRowBackground="#10FFFFFF">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Учень" Binding="{Binding StudentName}" Width="*"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding Date, StringFormat=g}" Width="120"/>
+                                <DataGridTemplateColumn Header="Файл" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Відкрити" Click="BtnOpenFile_Click" Tag="{Binding FilePath}"
+                                                    Background="#4F46E5" Foreground="White" Padding="5,2" BorderThickness="0"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <Button Grid.Row="2" Content="Закрити" Click="BtnCancel_Click" HorizontalAlignment="Right" 
+                    Margin="0,15,0,0" Padding="25,8" Background="Transparent" Foreground="Gray" BorderBrush="Gray"/>
+        </Grid>
+    </Border>
+</Window>

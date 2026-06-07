@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRSchool | Інтелектуальна Освітня Екосистема</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --bg: #0b0f1a;
+            --card-bg: rgba(21, 27, 45, 0.7);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg); 
+            color: var(--text);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+        }
+
+        .navbar {
+            padding: 30px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        h1 { 
+            font-size: 4rem; 
+            font-weight: 800; 
+            line-height: 1.1; 
+            margin-bottom: 25px;
+            background: linear-gradient(to bottom right, #fff 40%, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle { 
+            font-size: 1.2rem; 
+            color: var(--text-muted); 
+            max-width: 600px; 
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: block;
+            background: var(--primary);
+            color: #000;
+            padding: 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px var(--primary-glow);
+            margin-bottom: 15px;
+        }
+
+        .btn:hover { 
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+
+        .tg-link {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tg-link span { color: #38bdf8; }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 100px 10%;
+        }
+
+        .f-item h3 { color: var(--primary); margin-bottom: 10px; }
+        .f-item p { color: var(--text-muted); font-size: 15px; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">KR SCHOOL</div>
+        <div class="status">● Система онлайн</div>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">Next-Gen School Management</div>
+        <h1>Керуйте майбутнім <br> освіти вже сьогодні</h1>
+        <p class="subtitle">Інтелектуальна платформа для батьків, вчителів та учнів. Все необхідне в одному місці.</p>
+        
+        <div class="glass-card">
+            <h2 style="margin-bottom: 25px;">Вхід до порталу</h2>
+            <!-- TODO: Change 'KRS_Portal_Bot' to your actual bot username -->
+            <div id="telegram-login-container" style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <a href="https://t.me/KRS_Portal_Bot?start=auth" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" width="24" height="24" alt="TG">
+                    Увійти через Telegram
+                </a>
+            </div>
+            
+            <script type="text/javascript">
+                function onTelegramAuth(user) {
+                    alert('Авторизація успішна! Вітаємо, ' + user.first_name);
+                    // Тут логіка перенаправлення на особистий кабінет
+                    window.location.href = "dashboard.html";
+                }
+            </script>
+            
+            <a href="#" class="btn">Переглянути табель</a>
+            <p style="margin-top: 20px; font-size: 12px; color: #475569;">
+                *Ваш акаунт має бути прив'язаний у десктопній версії програми
+            </p>
+        </div>
+    </section>
+
+    <div class="features">
+        <div class="f-item">
+            <h3>📊 Аналітика</h3>
+            <p>Відстежуйте успішність у реальному часі за допомогою інтерактивних графіків.</p>
+        </div>
+        <div class="f-item">
+            <h3>🤖 AI Асистент</h3>
+            <p>Штучний інтелект допоможе підготуватися до занять та скласти тести.</p>
+        </div>
+        <div class="f-item">
+            <h3>📱 Telegram</h3>
+            <p>Отримуйте миттєві сповіщення про оцінки та розклад прямо у месенджер.</p>
+        </div>
+    </div>
+</body>
+</html>

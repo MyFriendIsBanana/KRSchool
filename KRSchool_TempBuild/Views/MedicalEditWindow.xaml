@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="KRSCHOOL.MedicalEditWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Медпункт: Редагування" Height="450" Width="400" Background="Transparent" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True">
+  <Border Background="{DynamicResource AppSurfaceBrush}" BorderBrush="{DynamicResource AppBorderBrush}" BorderThickness="1" CornerRadius="15" Margin="15">
+    <Border.Effect>
+      <DropShadowEffect Color="Black" BlurRadius="15" Opacity="0.3" ShadowDepth="5" />
+    </Border.Effect>
+    <StackPanel Margin="20">
+      <TextBlock Text="Учень:" Foreground="{DynamicResource AppTextBrush}" />
+      <ComboBox x:Name="CmbStudent" Margin="0,5,0,10" Height="30" DisplayMemberPath="FullName" SelectedValuePath="StudentId" />
+      <TextBlock Text="Група крові:" Foreground="{DynamicResource AppTextBrush}" />
+      <TextBox x:Name="TxtBlood" Margin="0,5,0,10" Height="30" />
+      <TextBlock Text="Алергії:" Foreground="{DynamicResource AppTextBrush}" />
+      <TextBox x:Name="TxtAllergies" Margin="0,5,0,10" Height="60" TextWrapping="Wrap" AcceptsReturn="True" />
+      <Button Content="Зберегти" Click="BtnSave_Click" Style="{StaticResource ModernButton}" Background="{DynamicResource AppSuccessBrush}" Margin="0,20,0,0" />
+    </StackPanel>
+  </Border>
+</Window>
